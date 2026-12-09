@@ -5,8 +5,10 @@
 __pycache__/
 *.py[cod]
 
-# Downloaded / sliced CSV datasets (verified via data/MANIFEST.sha256)
+# Unpacked CSV slices (rebuilt offline from data/taxi_500k.csv.xz & verified via data/MANIFEST.sha256)
 data/*.csv
+!data/taxi_500k.csv.xz
+!data/MANIFEST.sha256
 data/legacy_*/
 
 # Local logs & OS metadata

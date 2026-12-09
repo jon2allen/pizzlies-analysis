@@ -17,10 +17,13 @@ Usage: ./run.sh [OPTION]
 Reproduce the pizzlies vs pandas benchmark suite end to end.
 
 Options:
-  (none)          Create .venv if needed, verify or download data/*.csv against
-                  data/MANIFEST.sha256, run all 4 benchmarks, and update reports.
-  --skip-data     Skip dataset verification/download (use existing data/*.csv).
-  --refresh-data  Re-download 500k rows from Chicago Socrata and rewrite MANIFEST.sha256.
+  (none)          Create .venv if needed, verify data/taxi_*.csv against
+                  data/MANIFEST.sha256 (unpacking bundled data/taxi_500k.csv.xz
+                  offline if slices are not yet on disk), run all 4 benchmarks,
+                  and update reports.
+  --skip-data     Skip dataset verification/unpacking (use existing data/*.csv).
+  --refresh-data  Re-download 500k rows from Chicago Socrata and rebuild both
+                  data/taxi_500k.csv.xz and data/MANIFEST.sha256.
   --report-only   Regenerate summary.json, bench/report.md, SVG charts, and README.md
                   from existing bench/results_*.csv.
   -h, --help      Show this help message.
@@ -66,16 +69,16 @@ if [[ "$MODE" == "report-only" ]]; then
   exit 0
 fi
 
-# 2. Dataset verification / download
+# 2. Dataset verification / offline unpack / refresh
 if [[ "$MODE" == "refresh-data" ]]; then
-  step "Refreshing 500k Chicago Taxi dataset and updating data/MANIFEST.sha256"
+  step "Refreshing 500k Chicago Taxi dataset from Socrata and updating archive + MANIFEST.sha256"
   "$VENV_PY" bench/fetch_data.py --update-manifest
 elif [[ "$MODE" == "skip-data" ]]; then
   step "Skipping dataset verification (--skip-data)"
 else
   step "Checking data/*.csv against data/MANIFEST.sha256"
   if ! "$VENV_PY" bench/fetch_data.py --check; then
-    step "Dataset missing or incomplete; downloading from Chicago Socrata and verifying SHA-256"
+    step "Unpacking bundled data/taxi_500k.csv.xz, cutting 14 slices, and verifying SHA-256"
     "$VENV_PY" bench/fetch_data.py
   fi
 fi

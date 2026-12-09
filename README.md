@@ -16,7 +16,7 @@ Clone the repository and run `./run.sh` (requires Python 3.11+):
 
 `./run.sh` automatically:
 1. Creates `.venv` and installs pinned dependencies from [`requirements.txt`](requirements.txt).
-2. Verifies `data/taxi_*.csv` against [`data/MANIFEST.sha256`](data/MANIFEST.sha256) (downloading the deterministic 500k-row Chicago Socrata query and cutting the 14 nested slices via [`bench/fetch_data.py`](bench/fetch_data.py) if not already on disk).
+2. Unpacks the bundled [`data/taxi_500k.csv.xz`](data/taxi_500k.csv.xz) archive (18.9 MB, no network needed), cuts all 14 nested slices (`1k`-`500k`), and verifies every slice against [`data/MANIFEST.sha256`](data/MANIFEST.sha256) via [`bench/fetch_data.py`](bench/fetch_data.py) (~1.2 seconds total).
 3. Runs all 4 benchmark suites (`avg_miles_per_day.py`, `run_e2e.py`, `run_memory.py`, `profile_read.py`).
 4. Regenerates [`bench/summary.json`](bench/summary.json), [`bench/charts/*.svg`](bench/charts/), [`bench/report.md`](bench/report.md), and the results section below.
 
@@ -30,9 +30,9 @@ git diff bench/
 
 | Command | Description |
 | :--- | :--- |
-| `./run.sh` | Full end-to-end setup, SHA-256 data check/download, benchmark execution, and report update |
-| `./run.sh --skip-data` | Skip SHA-256 check/download and use existing `data/taxi_*.csv` |
-| `./run.sh --refresh-data` | Re-download 500k rows from Chicago Socrata and rewrite `data/MANIFEST.sha256` |
+| `./run.sh` | Full end-to-end setup, offline dataset unpack + SHA-256 verification, benchmark execution, and report update |
+| `./run.sh --skip-data` | Skip SHA-256 check/unpack and use existing `data/taxi_*.csv` |
+| `./run.sh --refresh-data` | Re-download 500k rows from Chicago Socrata and rebuild `data/taxi_500k.csv.xz` + `data/MANIFEST.sha256` |
 | `./run.sh --report-only` | Rebuild `summary.json`, SVG charts, `bench/report.md`, and `README.md` from `bench/results_*.csv` |
 
 ---
@@ -145,7 +145,7 @@ git diff bench/
 * **Memory metrics ([`bench/mem_avg_miles_per_day.py`](bench/mem_avg_miles_per_day.py), [`bench/run_memory.py`](bench/run_memory.py)):**
   * **Peak RSS (`*_rss_mb`, median of 3 fresh processes)** from `ru_maxrss` is the cross-library headline memory metric (`1 MB = 10^6 bytes`).
   * **`tracemalloc` (`*_read_tm_mb`, `*_compute_tm_mb`)** is measured *after* pre-importing the library (`compute` reports peak extra allocations above the resident DataFrame). Because `tracemalloc` only observes Python's `PyMem` allocator and misses `pandas`'s C/NumPy/Arrow buffers, `tracemalloc` columns only compare `read` vs. `compute` *within* one library-never `pandas` against `pizzlies`.
-* **Dataset determinism ([`bench/fetch_data.py`](bench/fetch_data.py)):** Pulls 500,000 rows from City of Chicago Socrata dataset `ajtu-isnz` (`trip_start_timestamp < '2026-12-01T00:00:00'`, ordered by SHA-1 `trip_id`). Because `trip_id` is a hash, taking the first $n$ rows produces nested pseudo-random subsamples with uniform date distributions across all 14 slice sizes (`1k`-`500k`), locked by [`data/MANIFEST.sha256`](data/MANIFEST.sha256).
+* **Bundled compressed dataset & determinism ([`data/taxi_500k.csv.xz`](data/taxi_500k.csv.xz), [`bench/fetch_data.py`](bench/fetch_data.py)):** The 500,000-row source CSV (127 MB uncompressed) from City of Chicago Socrata dataset `ajtu-isnz` (`trip_start_timestamp < '2026-12-01T00:00:00'`, ordered by SHA-1 `trip_id`) is included directly in the repository as an 18.9 MB LZMA archive (`data/taxi_500k.csv.xz`). Because every smaller file (`1k`-`200k`) is the first $n$ rows of `taxi_500k.csv`, `fetch_data.py` reconstructs all 14 nested slices offline in ~1.2 seconds using Python's built-in `lzma` module and verifies every file against [`data/MANIFEST.sha256`](data/MANIFEST.sha256).
 
 ---
 
@@ -153,11 +153,12 @@ git diff bench/
 
 | File | Purpose |
 | :--- | :--- |
-| [`run.sh`](run.sh) | Turnkey reproduction runner (`.venv` bootstrap, SHA-256 check/fetch, benchmarks, report generation) |
+| [`run.sh`](run.sh) | Turnkey reproduction runner (`.venv` bootstrap, offline `.xz` unpack + SHA-256 check, benchmarks, report generation) |
 | [`requirements.txt`](requirements.txt) | Pinned Python 3.11 dependencies (`pandas 3.1.2`, `pizzlies 0.3.0`, `pyarrow 26.0.1`, `narwhals 2.31.0`) |
-| [`data/MANIFEST.sha256`](data/MANIFEST.sha256) | SHA-256 digests for all 14 CSV slices (`taxi_1k.csv` .. `taxi_500k.csv`) |
+| [`data/taxi_500k.csv.xz`](data/taxi_500k.csv.xz) | Bundled 18.9 MB LZMA-compressed 500k-row Chicago Taxi Trips CSV (reconstructs all 14 slices offline) |
+| [`data/MANIFEST.sha256`](data/MANIFEST.sha256) | SHA-256 digests for all 14 unpacked CSV slices (`taxi_1k.csv` .. `taxi_500k.csv`) |
 | [`bench/tasks.py`](bench/tasks.py) | Single source of truth for the `pandas` and `pizzlies` read/compute functions |
-| [`bench/fetch_data.py`](bench/fetch_data.py) | Downloads 500k Chicago Taxi rows, cuts slices, and verifies SHA-256 checksums |
+| [`bench/fetch_data.py`](bench/fetch_data.py) | Unpacks `data/taxi_500k.csv.xz` (or refreshes from Socrata), cuts slices, and verifies SHA-256 checksums |
 | [`bench/avg_miles_per_day.py`](bench/avg_miles_per_day.py) | In-process benchmark + numerical equivalence check → `bench/results_avg_miles_per_day.csv` |
 | [`bench/e2e_avg_miles_per_day.py`](bench/e2e_avg_miles_per_day.py) | Single fresh-process worker driven by `bench/run_e2e.py` |
 | [`bench/run_e2e.py`](bench/run_e2e.py) | Interleaved fresh-process & break-even runner → `results_e2e.csv`, `results_e2e_breakeven.csv` |
@@ -165,3 +166,10 @@ git diff bench/
 | [`bench/run_memory.py`](bench/run_memory.py) | Fresh-process memory runner across 14 file sizes + baselines → `bench/results_memory.csv` |
 | [`bench/profile_read.py`](bench/profile_read.py) | Profiles `pizzlies.read_csv` internal stages & regex short-circuiting → `bench/results_read_profile.csv` |
 | [`bench/make_report.py`](bench/make_report.py) | Computes break-evens/regressions, writes `summary.json`, SVG charts, `bench/report.md`, and `README.md` |
+| [`LICENSE`](LICENSE) | MIT License |
+
+---
+
+## License
+
+MIT License - Copyright (c) 2026 Jon Allen. See [`LICENSE`](LICENSE) for details.
