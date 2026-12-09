@@ -1,0 +1,41 @@
+{
+  "environment": {
+    "os": "Darwin 27.0.0 (arm64)",
+    "cpu": "Apple M4",
+    "ram_gb": 16.0,
+    "python": "3.11.14",
+    "packages": {
+      "pandas": "3.1.2",
+      "pizzlies": "0.3.0",
+      "pyarrow": "26.0.1",
+      "narwhals": "2.31.0",
+      "numpy": "2.4.6"
+    }
+  },
+  "speed_breakeven_rows_exact": 42171,
+  "speed_breakeven_rows": 40000,
+  "speed_breakeven_rows_from_fit": 42071,
+  "memory_breakeven_rows_exact_log": 143416,
+  "memory_breakeven_rows_exact_linear": 144465,
+  "memory_breakeven_rows": 145000,
+  "e2e_fit": {
+    "pandas": {
+      "fixed_ms": 252.89,
+      "per_1k_ms": 0.102
+    },
+    "pizzlies": {
+      "fixed_ms": 43.41,
+      "per_1k_ms": 5.081
+    }
+  },
+  "rss_kb_per_row": {
+    "pandas": 0.689,
+    "pizzlies": 1.271
+  },
+  "inproc_ratio_500k": 40.2,
+  "inproc_ratio_1k": 3.5,
+  "pizzlies_peak_rss_over_file_500k": 5.17,
+  "pizzlies_read_s_500k": 2.107,
+  "pizzlies_csv_reader_share": 0.447,
+  "all_match": true
+}

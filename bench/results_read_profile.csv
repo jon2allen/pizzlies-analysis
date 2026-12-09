@@ -1,0 +1,12 @@
+id,label,value,unit
+csv_reader,csv.reader builds a str per cell and holds every row,0.942,s
+transpose,zip(*rows) turns rows into columns,0.534,s
+parse,"type inference and int/float conversion, all columns",0.594,s
+parse_numeric,  of which numeric columns (regex on every cell + int/float),0.466,s
+parse_string,  of which string columns (regex stops at the first cell),0.129,s
+read_csv_total,pz.read_csv end to end,2.107,s
+to_date,str.to_date on trip_start_timestamp,1.043,s
+compute_total,full compute (to_date + group_by + mean + sort),1.167,s
+file_mb,taxi_500k.csv size on disk,127.0,MB
+cols_full_scan,columns regex-scanned on every cell: trip_seconds trip_miles fare tips,4,columns
+cols_short_circuit,columns whose regex checks stopped at the first value (3 cells checked): trip_id taxi_id trip_start_timestamp trip_end_timestamp payment_type company,6,columns

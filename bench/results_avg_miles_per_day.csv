@@ -1,0 +1,5 @@
+file,rows,days,pandas_read_ms,pandas_compute_ms,pandas_total_ms,pizzlies_read_ms,pizzlies_compute_ms,pizzlies_total_ms,ratio_total,max_abs_diff,match
+taxi_1k,1000,640,0.64,0.71,1.41,2.22,2.62,4.99,3.5,3.55e-15,yes
+taxi_10k,10000,1033,2.11,1.69,3.8,21.25,22.47,43.62,11.5,2.84e-14,yes
+taxi_100k,100000,1035,5.97,10.7,16.56,302.49,217.33,520.07,31.4,7.11e-15,yes
+taxi_500k,500000,1036,26.47,52.54,79.09,2010.47,1157.7,3181.99,40.2,1.42e-14,yes

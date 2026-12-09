@@ -1,0 +1,10 @@
+# Benchmark environment (Python 3.11). Install with:
+#   python3.11 -m venv .venv && .venv/bin/pip install -r requirements.txt
+narwhals==2.31.0
+numpy==2.4.6
+pandas==3.1.2
+pizzlies==0.3.0
+pyarrow==26.0.1        # pandas 3.x uses Arrow-backed strings when pyarrow is present
+python-dateutil==4.0.0
+tabulate==0.10.0       # only for bench/make_report.py (DataFrame.to_markdown)
+tzdata==2026.6

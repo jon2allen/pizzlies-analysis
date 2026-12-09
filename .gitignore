@@ -1,0 +1,14 @@
+# Virtual environment
+.venv/
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+
+# Downloaded / sliced CSV datasets (verified via data/MANIFEST.sha256)
+data/*.csv
+data/legacy_*/
+
+# Local logs & OS metadata
+*.log
+.DS_Store

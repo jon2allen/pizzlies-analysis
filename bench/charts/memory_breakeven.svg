@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" style="background:#ffffff;font-family:system-ui,-apple-system,sans-serif">
+<title>Peak RSS memory break-even (log row axis)</title>
+<rect width="760" height="320" fill="#ffffff" rx="8" stroke="#e5e7eb"/>
+<text x="75" y="28" font-size="15" font-weight="600" fill="#111827">Fresh-process peak RSS: memory break-even (median of 3 runs, log row scale)</text>
+<rect x="75" y="41" width="10" height="10" rx="2" fill="#1f77b4"/>
+<text x="90" y="50" font-size="12" fill="#111827">pandas 3.1.2</text>
+<rect x="190" y="41" width="10" height="10" rx="2" fill="#e66100"/>
+<text x="205" y="50" font-size="12" fill="#111827">pizzlies 0.3.0</text>
+<line x1="75" y1="275.0" x2="705" y2="275.0" stroke="#e5e7eb"/>
+<text x="65" y="279.0" text-anchor="end" font-size="11" fill="#6b7280">0 MB</text>
+<line x1="75" y1="217.0" x2="705" y2="217.0" stroke="#e5e7eb"/>
+<text x="65" y="221.0" text-anchor="end" font-size="11" fill="#6b7280">200 MB</text>
+<line x1="75" y1="159.0" x2="705" y2="159.0" stroke="#e5e7eb"/>
+<text x="65" y="163.0" text-anchor="end" font-size="11" fill="#6b7280">400 MB</text>
+<line x1="75" y1="101.0" x2="705" y2="101.0" stroke="#e5e7eb"/>
+<text x="65" y="105.0" text-anchor="end" font-size="11" fill="#6b7280">600 MB</text>
+<text x="75.0" y="295" text-anchor="middle" font-size="11" fill="#6b7280">1k</text>
+<text x="308.4" y="295" text-anchor="middle" font-size="11" fill="#6b7280">10k</text>
+<text x="435.4" y="295" text-anchor="middle" font-size="11" fill="#6b7280">35k</text>
+<text x="541.8" y="295" text-anchor="middle" font-size="11" fill="#6b7280">100k</text>
+<text x="612.1" y="295" text-anchor="middle" font-size="11" fill="#6b7280">200k</text>
+<text x="705.0" y="295" text-anchor="middle" font-size="11" fill="#6b7280">500k</text>
+<line x1="578.4" y1="72" x2="578.4" y2="275" stroke="#6b7280" stroke-dasharray="4 3"/>
+<text x="572.4" y="86" text-anchor="end" font-size="11" fill="#6b7280">break-even ≈ 145k rows (143,416)</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="2.2" points="75.0,246.1 308.4,244.0 349.5,242.8 378.7,241.8 401.3,240.3 419.8,239.2 435.4,238.2 449.0,237.3 471.6,235.1 512.7,229.6 541.8,223.8 582.9,212.9 612.1,201.6 705.0,147.3"/>
+<circle cx="75.0" cy="246.1" r="3" fill="#1f77b4"/>
+<circle cx="308.4" cy="244.0" r="3" fill="#1f77b4"/>
+<circle cx="349.5" cy="242.8" r="3" fill="#1f77b4"/>
+<circle cx="378.7" cy="241.8" r="3" fill="#1f77b4"/>
+<circle cx="401.3" cy="240.3" r="3" fill="#1f77b4"/>
+<circle cx="419.8" cy="239.2" r="3" fill="#1f77b4"/>
+<circle cx="435.4" cy="238.2" r="3" fill="#1f77b4"/>
+<circle cx="449.0" cy="237.3" r="3" fill="#1f77b4"/>
+<circle cx="471.6" cy="235.1" r="3" fill="#1f77b4"/>
+<circle cx="512.7" cy="229.6" r="3" fill="#1f77b4"/>
+<circle cx="541.8" cy="223.8" r="3" fill="#1f77b4"/>
+<circle cx="582.9" cy="212.9" r="3" fill="#1f77b4"/>
+<circle cx="612.1" cy="201.6" r="3" fill="#1f77b4"/>
+<circle cx="705.0" cy="147.3" r="3" fill="#1f77b4"/>
+<polyline fill="none" stroke="#e66100" stroke-width="2.2" points="75.0,267.5 308.4,264.3 349.5,262.4 378.7,260.7 401.3,258.8 419.8,256.8 435.4,254.8 449.0,253.2 471.6,249.3 512.7,240.1 541.8,230.8 582.9,212.0 612.1,191.5 705.0,84.4"/>
+<circle cx="75.0" cy="267.5" r="3" fill="#e66100"/>
+<circle cx="308.4" cy="264.3" r="3" fill="#e66100"/>
+<circle cx="349.5" cy="262.4" r="3" fill="#e66100"/>
+<circle cx="378.7" cy="260.7" r="3" fill="#e66100"/>
+<circle cx="401.3" cy="258.8" r="3" fill="#e66100"/>
+<circle cx="419.8" cy="256.8" r="3" fill="#e66100"/>
+<circle cx="435.4" cy="254.8" r="3" fill="#e66100"/>
+<circle cx="449.0" cy="253.2" r="3" fill="#e66100"/>
+<circle cx="471.6" cy="249.3" r="3" fill="#e66100"/>
+<circle cx="512.7" cy="240.1" r="3" fill="#e66100"/>
+<circle cx="541.8" cy="230.8" r="3" fill="#e66100"/>
+<circle cx="582.9" cy="212.0" r="3" fill="#e66100"/>
+<circle cx="612.1" cy="191.5" r="3" fill="#e66100"/>
+<circle cx="705.0" cy="84.4" r="3" fill="#e66100"/>
+</svg>

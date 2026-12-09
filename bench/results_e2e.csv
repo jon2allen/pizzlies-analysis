@@ -1,0 +1,8 @@
+kind,name,rows,pandas_ms,pizzlies_ms,ratio_pizzlies_over_pandas,winner,wall_ms
+e2e,taxi_1k,1000,266.1,52.6,0.2,pizzlies,
+e2e,taxi_10k,10000,252.7,94.2,0.37,pizzlies,
+e2e,taxi_100k,100000,266.1,590.3,2.22,pandas,
+e2e,taxi_500k,500000,331.0,3330.7,10.06,pandas,
+import,python -c pass,,,,,,14.0
+import,python -c 'import pandas',,,,,,232.4
+import,python -c 'import pizzlies',,,,,,28.0
